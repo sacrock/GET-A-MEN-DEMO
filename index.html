@@ -1,0 +1,516 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.page{display:none;min-height:500px}
+.page.active{display:block}
+
+/* AUTH */
+.auth-wrap{min-height:500px;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--color-background-tertiary)}
+.auth-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:2rem;width:100%;max-width:400px}
+.auth-logo{text-align:center;margin-bottom:1.5rem}
+.auth-logo h1{font-size:22px;font-weight:500;letter-spacing:0.5px}
+.auth-logo p{font-size:13px;color:var(--color-text-secondary);margin-top:4px}
+.tab-row{display:flex;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden;margin-bottom:1.5rem}
+.tab-btn{flex:1;padding:8px;background:transparent;border:none;cursor:pointer;font-size:13px;color:var(--color-text-secondary);font-family:var(--font-sans)}
+.tab-btn.active{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.field input{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary)}
+.auth-btn{width:100%;padding:10px;border:none;border-radius:var(--border-radius-md);background:#1a1a2e;color:#fff;font-size:14px;cursor:pointer;font-family:var(--font-sans);font-weight:500;margin-top:4px}
+.auth-btn:hover{opacity:0.9}
+.err{color:#c0392b;font-size:12px;margin-top:8px;text-align:center;min-height:16px}
+.hint{font-size:11px;color:var(--color-text-tertiary);text-align:center;margin-top:12px}
+
+/* NAV */
+.topnav{background:#1a1a2e;color:#fff;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px}
+.topnav .brand{font-size:16px;font-weight:500;letter-spacing:0.5px}
+.topnav .nav-links{display:flex;gap:4px}
+.topnav .nav-links button{background:transparent;border:none;color:rgba(255,255,255,0.75);padding:6px 12px;cursor:pointer;font-size:13px;border-radius:var(--border-radius-md);font-family:var(--font-sans)}
+.topnav .nav-links button:hover,.topnav .nav-links button.active{background:rgba(255,255,255,0.15);color:#fff}
+.logout-btn{background:transparent;border:0.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);padding:5px 12px;cursor:pointer;font-size:12px;border-radius:var(--border-radius-md);font-family:var(--font-sans)}
+.logout-btn:hover{background:rgba(255,255,255,0.1)}
+
+/* HOME */
+.hero-banner{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#fff;padding:3rem 2rem;text-align:center}
+.hero-banner h2{font-size:28px;font-weight:500;margin-bottom:8px}
+.hero-banner p{font-size:15px;color:rgba(255,255,255,0.7);max-width:500px;margin:0 auto 1.5rem}
+.hero-banner .cta{background:#e8c547;color:#1a1a2e;border:none;padding:12px 28px;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:1.5rem;background:var(--color-background-secondary)}
+.stat-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;text-align:center}
+.stat-card .num{font-size:24px;font-weight:500;color:#1a1a2e}
+.stat-card .lbl{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+
+/* PROFILES */
+.profiles-page{padding:1.5rem}
+.profiles-page h2{font-size:18px;font-weight:500;margin-bottom:4px}
+.profiles-page .sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.profiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.profile-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.profile-photo{height:160px;position:relative;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center}
+.profile-photo img{width:100%;height:100%;object-fit:cover;display:none}
+.profile-photo img.loaded{display:block}
+.avatar-placeholder{width:80px;height:80px;border-radius:50%;background:#1a1a2e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500}
+.upload-label{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.65);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.upload-label input{display:none}
+.upload-icon{width:12px;height:12px}
+.profile-body{padding:1rem}
+.profile-name{font-size:16px;font-weight:500;margin-bottom:2px}
+.profile-rate{font-size:13px;color:#c0392b;font-weight:500;margin-bottom:8px}
+.profile-bio{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:12px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:11px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);padding:3px 8px;border-radius:20px;color:var(--color-text-secondary)}
+.rating-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.stars{color:#e8c547;font-size:14px;letter-spacing:1px}
+.rating-txt{font-size:12px;color:var(--color-text-secondary)}
+.satisfaction-bar{margin-bottom:12px}
+.sat-label{font-size:11px;color:var(--color-text-secondary);display:flex;justify-content:space-between;margin-bottom:3px}
+.bar-bg{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:#1a1a2e}
+.book-btn{width:100%;padding:10px;background:#1a1a2e;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;font-family:var(--font-sans);font-weight:500}
+.book-btn:hover{background:#16213e}
+
+/* BOOKING FORM */
+.booking-page{padding:1.5rem;max-width:600px;margin:0 auto}
+.booking-back{background:none;border:none;cursor:pointer;font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem;padding:0;font-family:var(--font-sans);display:flex;align-items:center;gap:4px}
+.booking-header{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px}
+.booking-avatar{width:48px;height:48px;border-radius:50%;background:#1a1a2e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;flex-shrink:0}
+.booking-avatar img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.booking-info h3{font-size:15px;font-weight:500}
+.booking-info p{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.section-title{font-size:14px;font-weight:500;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.form-section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field{margin-bottom:12px}
+.form-field label{display:block;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary)}
+.form-field textarea{resize:vertical;min-height:80px}
+.payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pay-opt{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 8px;text-align:center;cursor:pointer;font-size:12px;color:var(--color-text-secondary);background:var(--color-background-primary)}
+.pay-opt.selected{border-color:#1a1a2e;border-width:1.5px;background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500}
+.price-summary{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px}
+.price-row{display:flex;justify-content:space-between;padding:3px 0;color:var(--color-text-secondary)}
+.price-row.total{font-weight:500;color:var(--color-text-primary);border-top:0.5px solid var(--color-border-tertiary);margin-top:6px;padding-top:8px;font-size:14px}
+.confirm-btn{width:100%;padding:12px;background:#1a1a2e;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:15px;cursor:pointer;font-family:var(--font-sans);font-weight:500;margin-top:4px}
+.confirm-btn:hover{background:#16213e}
+
+/* SUCCESS */
+.success-page{min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;text-align:center}
+.success-icon{width:72px;height:72px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:32px}
+.success-page h2{font-size:22px;font-weight:500;color:#1a1a2e;margin-bottom:8px}
+.success-page p{font-size:15px;color:var(--color-text-secondary);max-width:360px;margin:0 auto 1.5rem}
+.success-detail{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.5rem;text-align:left;width:100%;max-width:360px;margin-bottom:1.5rem;font-size:13px}
+.success-detail .row{display:flex;justify-content:space-between;padding:4px 0;color:var(--color-text-secondary)}
+.success-detail .row span:last-child{color:var(--color-text-primary);font-weight:500}
+.success-back{background:transparent;border:0.5px solid var(--color-border-secondary);padding:10px 24px;border-radius:var(--border-radius-md);cursor:pointer;font-size:14px;font-family:var(--font-sans)}
+
+/* ABOUT */
+.about-page{padding:1.5rem;max-width:700px;margin:0 auto}
+.about-page h2{font-size:22px;font-weight:500;margin-bottom:4px}
+.about-page .sub{font-size:14px;color:var(--color-text-secondary);margin-bottom:2rem}
+.about-section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.about-section h3{font-size:16px;font-weight:500;margin-bottom:8px}
+.about-section p{font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:8px}
+.service-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px}
+.service-item .sname{font-weight:500;margin-bottom:2px}
+.service-item .sprice{font-size:12px;color:#c0392b}
+</style>
+
+<div id="pg-auth" class="page active">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <h1>GET A MEN</h1>
+        <p>Premium Escorts &amp; wellness services</p>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign in</button>
+        <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Create account</button>
+      </div>
+      <div id="form-login">
+        <div class="field"><label>Email address</label><input type="email" id="li-email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input type="password" id="li-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <button class="auth-btn" onclick="doLogin()">Sign in</button>
+        <div class="err" id="li-err"></div>
+        <div class="hint">Demo: pravesh@gmail.com / pravesh</div>
+      </div>
+      <div id="form-signup" style="display:none">
+        <div class="field"><label>Full name</label><input type="text" id="su-name" placeholder="Your name"></div>
+        <div class="field"><label>Email address</label><input type="email" id="su-email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input type="password" id="su-pass" placeholder="Choose password"></div>
+        <button class="auth-btn" onclick="doSignup()">Create account</button>
+        <div class="err" id="su-err"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pg-main" class="page">
+  <div class="topnav">
+    <div class="brand">GET A MEN</div>
+    <div class="nav-links">
+      <button onclick="showSub('home')" id="nav-home" class="active">Home</button>
+      <button onclick="showSub('profiles')" id="nav-profiles">Our Men</button>
+      <button onclick="showSub('about')" id="nav-about">Services</button>
+    </div>
+    <button class="logout-btn" onclick="logout()">Sign out</button>
+  </div>
+
+  <div id="sub-home">
+    <div class="hero-banner">
+      <h2>Premium Escorts at Your Doorstep</h2>
+      <p>Book our certified Escorts professionals and experience luxury relaxation wherever you are.</p>
+      <button class="cta" onclick="showSub('profiles')">Book Now</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">2,400+</div><div class="lbl">Happy clients</div></div>
+      <div class="stat-card"><div class="num">4.9</div><div class="lbl">Avg rating</div></div>
+      <div class="stat-card"><div class="num">3</div><div class="lbl">Expert escorts</div></div>
+    </div>
+    <div style="padding:1.5rem">
+      <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem">
+        <div style="font-size:14px;font-weight:500;margin-bottom:8px">Why choose us?</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;font-size:13px;color:var(--color-text-secondary)">
+          <div style="background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:12px;border:0.5px solid var(--color-border-tertiary)">Certified professional escorts</div>
+          <div style="background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:12px;border:0.5px solid var(--color-border-tertiary)">Doorstep service, any time</div>
+          <div style="background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:12px;border:0.5px solid var(--color-border-tertiary)">Transparent hourly pricing</div>
+          <div style="background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:12px;border:0.5px solid var(--color-border-tertiary)">Secure online payment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sub-profiles" style="display:none">
+    <div class="profiles-page">
+      <h2>Our Escorts Professionals</h2>
+      <div class="sub">All escorts are certified, background-verified, and highly rated by our clients.</div>
+      <div class="profiles-grid" id="profiles-grid"></div>
+    </div>
+  </div>
+
+  <div id="sub-about" style="display:none">
+    <div class="about-page">
+      <h2>Our Services &amp; Pricing</h2>
+      <div class="sub">All services are provided at your location by certified professionals.</div>
+      <div class="about-section">
+        <h3>Service menu</h3>
+        <div class="services-grid">
+          <div class="service-item"><div class="sname">Indian Escorts</div><div class="sprice">₹5,000 / hr</div></div>
+          <div class="service-item"><div class="sname">Deep throat</div><div class="sprice">₹6,000 / hr</div></div>
+          <div class="service-item"><div class="sname">Hot Body</div><div class="sprice">₹7,500 / hr</div></div>
+          <div class="service-item"><div class="sname">Sports therapy</div><div class="sprice">₹5,500 / hr</div></div>
+          <div class="service-item"><div class="sname">GymBoy</div><div class="sprice">₹6,500 / hr</div></div>
+          <div class="service-item"><div class="sname">Athelatic</div><div class="sprice">₹4,500 / hr</div></div>
+        </div>
+      </div>
+      <div class="about-section">
+        <h3>How it works</h3>
+        <p>1. Browse our escorts and select one that suits you.<br>2. Click Book and fill in your address and preferred time.<br>3. Choose a payment method and confirm.<br>4. Your escorts arrives at your doorstep on time.</p>
+      </div>
+      <div class="about-section">
+        <h3>Our commitment</h3>
+        <p>All our escorts are certified professionals with minimum 3 years of experience. We conduct thorough background checks and regular quality assessments to ensure every session exceeds your expectations. Your comfort, safety, and satisfaction are our top priorities.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="sub-booking" style="display:none">
+    <div class="booking-page">
+      <button class="booking-back" onclick="showSub('profiles')">&#8592; Back to escorts</button>
+      <div class="booking-header">
+        <div class="booking-avatar" id="bk-avatar"></div>
+        <div class="booking-info">
+          <h3 id="bk-name"></h3>
+          <p id="bk-rate"></p>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Booking details</div>
+        <div class="form-row">
+          <div class="form-field"><label>Service type</label>
+            <select id="bk-service" onchange="updatePrice()">
+              <option value="5000">Indian Escorts — ₹5,000/hr</option>
+              <option value="6000">Deep tissue — ₹6,000/hr</option>
+              <option value="7500">Hot stone — ₹7,500/hr</option>
+              <option value="5500">Sports therapy — ₹5,500/hr</option>
+              <option value="6500">Aromatherapy — ₹6,500/hr</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Duration</label>
+            <select id="bk-hrs" onchange="updatePrice()">
+              <option value="1">1 hour</option>
+              <option value="2">2 hours</option>
+              <option value="3">3 hours</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label>Preferred date &amp; time</label><input type="datetime-local" id="bk-dt"></div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Delivery address</div>
+        <div class="form-field"><label>Full address</label><input type="text" id="bk-addr" placeholder="House/flat no., street, locality"></div>
+        <div class="form-row">
+          <div class="form-field"><label>City</label><input type="text" id="bk-city" placeholder="City"></div>
+          <div class="form-field"><label>Pincode</label><input type="text" id="bk-pin" placeholder="Pincode"></div>
+        </div>
+        <div class="form-field"><label>Special instructions (optional)</label><textarea id="bk-notes" placeholder="Room number, gate code, allergies…"></textarea></div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Payment</div>
+        <div class="payment-methods">
+          <div class="pay-opt selected" id="pay-upi" onclick="selectPay('upi')">UPI</div>
+          <div class="pay-opt" id="pay-card" onclick="selectPay('card')">Credit/Debit</div>
+          <div class="pay-opt" id="pay-cash" onclick="selectPay('cash')">Cash on service</div>
+        </div>
+        <div id="upi-fields">
+          <div class="form-field"><label>UPI ID</label><input type="text" id="bk-upi" placeholder="yourname@upi"></div>
+        </div>
+        <div id="card-fields" style="display:none">
+          <div class="form-field"><label>Card number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+          <div class="form-row">
+            <div class="form-field"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+            <div class="form-field"><label>CVV</label><input type="password" placeholder="CVV" maxlength="3"></div>
+          </div>
+        </div>
+        <div class="price-summary" id="price-summary"></div>
+      </div>
+
+      <button class="confirm-btn" onclick="confirmBooking()">Confirm &amp; Pay</button>
+    </div>
+  </div>
+
+  <div id="sub-success" style="display:none">
+    <div class="success-page">
+      <div class="success-icon">&#10003;</div>
+      <h2>Your man is on the way!</h2>
+      <p>Booking confirmed! Your escorts is getting ready and will arrive at your address on time.</p>
+      <div class="success-detail" id="success-detail"></div>
+      <button class="success-back" onclick="showSub('profiles')">Book another session</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var accounts=[{email:'pravesh@gmail.com',pass:'pravesh',name:'Pravesh'}];
+var currentUser=null;
+var currentPayMethod='upi';
+var therapistPhotos={};
+
+var escorts=[
+  {
+    id:'pravesh',initials:'PR',name:'Pravesh Yadav',rate:'₹5,000 / hr',rateVal:5000,
+    age:22,exp:'5 years',specialty:'Indian & Fair',
+    bio:'Certified wellness escort. <br> Known for his firm yet soothing touch and ability to locate G-Spot precisely. <br> Fluent in Hindi and English.',
+    tags:['Indian','Fair','Versatile'],
+    rating:4.9,reviews:312,
+    satisfaction:[{label:'Client satisfaction',val:97},{label:'On-time arrival',val:99},{label:'Repeat bookings',val:91}]
+  },
+  {
+    id:'kaween',initials:'KW',name:'Kaween Yadav',rate:'₹6,000 / hr',rateVal:6000,
+    age:22,exp:'10 years',specialty:'Indian & Desi Aadmi',
+    bio:'Certified wellness escort. <br> Known for his firm yet soothing touch and ability to locate G-Spot precisely. <br> Fluent in Hindi and English.',
+    tags:['Indian','Gutka Eater','Greebo ka Mashihaa'],
+    rating:4.8,reviews:428,
+    satisfaction:[{label:'Client satisfaction',val:95},{label:'On-time arrival',val:96},{label:'Repeat bookings',val:89}]
+  },
+  {
+    id:'rahul',initials:'RK',name:'Rahul Jain',rate:'₹5,500 / hr',rateVal:5500,
+    age:26,exp:'4 years',specialty:'Indian & Atheletic',
+    bio:'Certified wellness escort. <br> Known for his firm yet soothing touch and ability to locate G-Spot precisely. <br> Fluent in Hindi and English.',
+    tags:['Indian','Atheletic','Physiotherapist'],
+    rating:4.7,reviews:198,
+    satisfaction:[{label:'Client satisfaction',val:93},{label:'On-time arrival',val:98},{label:'Repeat bookings',val:85}]
+  }
+];
+
+function switchTab(t){
+  document.getElementById('tab-login').classList.toggle('active',t==='login');
+  document.getElementById('tab-signup').classList.toggle('active',t==='signup');
+  document.getElementById('form-login').style.display=t==='login'?'block':'none';
+  document.getElementById('form-signup').style.display=t==='signup'?'block':'none';
+}
+
+function doLogin(){
+  var e=document.getElementById('li-email').value.trim().toLowerCase();
+  var p=document.getElementById('li-pass').value;
+  var err=document.getElementById('li-err');
+  var found=accounts.find(function(a){return a.email===e&&a.pass===p});
+  if(!found){err.textContent='Incorrect email or password.';return;}
+  err.textContent='';
+  currentUser=found;
+  document.getElementById('pg-auth').classList.remove('active');
+  document.getElementById('pg-main').classList.add('active');
+  buildProfiles();
+  showSub('home');
+}
+
+function doSignup(){
+  var n=document.getElementById('su-name').value.trim();
+  var e=document.getElementById('su-email').value.trim().toLowerCase();
+  var p=document.getElementById('su-pass').value;
+  var err=document.getElementById('su-err');
+  if(!n||!e||!p){err.textContent='All fields are required.';return;}
+  if(accounts.find(function(a){return a.email===e})){err.textContent='Account already exists. Please sign in.';return;}
+  accounts.push({email:e,pass:p,name:n});
+  err.style.color='green';err.textContent='Account created! Signing you in…';
+  currentUser={email:e,pass:p,name:n};
+  setTimeout(function(){
+    document.getElementById('pg-auth').classList.remove('active');
+    document.getElementById('pg-main').classList.add('active');
+    buildProfiles();showSub('home');
+  },800);
+}
+
+function logout(){
+  currentUser=null;
+  document.getElementById('pg-main').classList.remove('active');
+  document.getElementById('pg-auth').classList.add('active');
+  document.getElementById('li-email').value='';
+  document.getElementById('li-pass').value='';
+  document.getElementById('li-err').textContent='';
+}
+
+function showSub(id){
+  ['home','profiles','about','booking','success'].forEach(function(s){
+    var el=document.getElementById('sub-'+s);
+    if(el)el.style.display=s===id?'block':'none';
+  });
+  ['home','profiles','about'].forEach(function(s){
+    var btn=document.getElementById('nav-'+s);
+    if(btn)btn.classList.toggle('active',s===id);
+  });
+}
+
+function buildProfiles(){
+  var grid=document.getElementById('profiles-grid');
+  grid.innerHTML='';
+  escorts.forEach(function(t){
+    var photoSrc=therapistPhotos[t.id]?'data-src="'+therapistPhotos[t.id]+'"':'';
+    var satBars=t.satisfaction.map(function(s){
+      return '<div class="satisfaction-bar"><div class="sat-label"><span>'+s.label+'</span><span>'+s.val+'%</span></div><div class="bar-bg"><div class="bar-fill" style="width:'+s.val+'%"></div></div></div>';
+    }).join('');
+    var tagHtml=t.tags.map(function(tg){return '<span class="tag">'+tg+'</span>'}).join('');
+    var stars='';for(var i=0;i<5;i++)stars+=(i<Math.floor(t.rating))?'★':'☆';
+    var card=document.createElement('div');
+    card.className='profile-card';
+    card.id='card-'+t.id;
+    card.innerHTML='<div class="profile-photo" id="photo-'+t.id+'">'+
+      '<div class="avatar-placeholder" id="av-'+t.id+'">'+t.initials+'</div>'+
+      '<label class="upload-label">'+
+        '<svg class="upload-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 11V5M5 7l3-3 3 3"/><rect x="2" y="12" width="12" height="2" rx="1"/></svg>'+
+        ' Upload photo'+
+        '<input type="file" accept="image/*" onchange="uploadPhoto(event,\''+t.id+'\')">'+
+      '</label>'+
+    '</div>'+
+    '<div class="profile-body">'+
+      '<div class="profile-name">'+t.name+'</div>'+
+      '<div class="profile-rate">'+t.rate+'</div>'+
+      '<div class="profile-bio">'+t.bio+'</div>'+
+      '<div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">Age: '+t.age+' &nbsp;|&nbsp; Experience: '+t.exp+' &nbsp;|&nbsp; Specialty: '+t.specialty+'</div>'+
+      '<div class="profile-tags">'+tagHtml+'</div>'+
+      '<div class="rating-row"><span class="stars">'+stars+'</span><span class="rating-txt">'+t.rating+'/5 &nbsp;('+t.reviews+' reviews)</span></div>'+
+      satBars+
+      '<button class="book-btn" onclick="openBooking(\''+t.id+'\')">Book '+t.name.split(' ')[0]+'</button>'+
+    '</div>';
+    grid.appendChild(card);
+    if(therapistPhotos[t.id]){
+      var img=document.createElement('img');
+      img.src=therapistPhotos[t.id];
+      img.onload=function(){this.classList.add('loaded');};
+      var ph=document.getElementById('photo-'+t.id);
+      ph.insertBefore(img,ph.querySelector('.avatar-placeholder'));
+    }
+  });
+}
+
+function uploadPhoto(evt,tid){
+  var file=evt.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    therapistPhotos[tid]=e.target.result;
+    var ph=document.getElementById('photo-'+tid);
+    var existing=ph.querySelector('img');
+    if(existing)existing.remove();
+    var img=document.createElement('img');
+    img.src=e.target.result;
+    img.className='loaded';
+    ph.insertBefore(img,ph.querySelector('.avatar-placeholder'));
+  };
+  reader.readAsDataURL(file);
+}
+
+function openBooking(tid){
+  var t=escorts.find(function(x){return x.id===tid});
+  if(!t)return;
+  var av=document.getElementById('bk-avatar');
+  if(therapistPhotos[tid]){
+    av.innerHTML='<img src="'+therapistPhotos[tid]+'">';
+  } else {
+    av.textContent=t.initials;
+    av.style.background='#1a1a2e';av.style.color='#fff';
+  }
+  document.getElementById('bk-name').textContent=t.name;
+  document.getElementById('bk-rate').textContent=t.specialty+' · '+t.rate;
+  document.getElementById('bk-hrs').value='1';
+  document.getElementById('bk-service').value=t.rateVal;
+  // Ensure escorts's base rate is in select or default
+  updatePrice();
+  showSub('booking');
+  window._bookingTherapist=t;
+}
+
+function updatePrice(){
+  var rate=parseInt(document.getElementById('bk-service').value)||5000;
+  var hrs=parseInt(document.getElementById('bk-hrs').value)||1;
+  var sub=rate*hrs;
+  var tax=Math.round(sub*0.18);
+  var total=sub+tax;
+  document.getElementById('price-summary').innerHTML=
+    '<div class="price-row"><span>Service ('+hrs+' hr × ₹'+rate.toLocaleString()+')</span><span>₹'+sub.toLocaleString()+'</span></div>'+
+    '<div class="price-row"><span>GST (18%)</span><span>₹'+tax.toLocaleString()+'</span></div>'+
+    '<div class="price-row total"><span>Total</span><span>₹'+total.toLocaleString()+'</span></div>';
+}
+
+function selectPay(m){
+  currentPayMethod=m;
+  ['upi','card','cash'].forEach(function(x){
+    document.getElementById('pay-'+x).classList.toggle('selected',x===m);
+  });
+  document.getElementById('upi-fields').style.display=m==='upi'?'block':'none';
+  document.getElementById('card-fields').style.display=m==='card'?'block':'none';
+}
+
+function confirmBooking(){
+  var addr=document.getElementById('bk-addr').value.trim();
+  var city=document.getElementById('bk-city').value.trim();
+  var dt=document.getElementById('bk-dt').value;
+  if(!addr||!city){alert('Please fill in your delivery address.');return;}
+  if(!dt){alert('Please choose a preferred date and time.');return;}
+  var t=window._bookingTherapist;
+  var rate=parseInt(document.getElementById('bk-service').value)||5000;
+  var hrs=parseInt(document.getElementById('bk-hrs').value)||1;
+  var sub=rate*hrs;
+  var tax=Math.round(sub*0.18);
+  var total=sub+tax;
+  var dtFmt=new Date(dt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+  var payLabels={upi:'UPI',card:'Card',cash:'Cash on service'};
+  document.getElementById('success-detail').innerHTML=
+    '<div class="row"><span>escorts</span><span>'+t.name+'</span></div>'+
+    '<div class="row"><span>Date &amp; time</span><span>'+dtFmt+'</span></div>'+
+    '<div class="row"><span>Address</span><span>'+city+'</span></div>'+
+    '<div class="row"><span>Duration</span><span>'+hrs+' hr</span></div>'+
+    '<div class="row"><span>Payment</span><span>'+payLabels[currentPayMethod]+'</span></div>'+
+    '<div class="row"><span>Total charged</span><span>₹'+total.toLocaleString()+'</span></div>';
+  showSub('success');
+}
+
+var now=new Date();now.setMinutes(0,0,0);now.setHours(now.getHours()+2);
+var iso=now.toISOString().slice(0,16);
+document.getElementById('bk-dt').value=iso;
+updatePrice();
+</script>
